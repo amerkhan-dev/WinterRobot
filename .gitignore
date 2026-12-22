@@ -1,0 +1,32 @@
+# PlatformIO
+.pio/
+
+# ROS 2 (colcon)
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets (Wi-Fi passwords etc.)
+.env
+secrets.h
+
+# Data and video live in Releases / YouTube, not git
+/data/
+*.bag
+*.mcap
+*.mp4
+
+# Editors, OS, AI tools
+.vscode/
+.idea/
+.DS_Store
+.claude/
+.opencode/
+.agents/

@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>robot_brain</name>
+  <version>0.0.0</version>
+  <description>High-level control for the robot: mission, state machine, odometry, logging.</description>
+  <maintainer email="amerkhan-dev@users.noreply.github.com">Amer Khan</maintainer>
+  <license>TODO: pick a license</license>
+
+  <exec_depend>rclpy</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
