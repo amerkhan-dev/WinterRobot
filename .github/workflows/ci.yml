@@ -1,40 +1,66 @@
+# CI = continuous integration. On every push, GitHub starts fresh computers that
+# build the code and run the tests, so we find out quickly if something broke.
+
+# The name shown in the repo's Actions tab.
 name: CI
 
+# When to run: on every push, and on every pull request.
 on:
   push:
   pull_request:
 
+# These jobs may read the repo but not change it.
 permissions:
   contents: read
 
+# The two jobs run at the same time, each on its own computer.
 jobs:
+  # Job 1: the ESP32 code.
   firmware:
+    # Use a Linux computer that GitHub provides.
     runs-on: ubuntu-latest
+    # Run each command below from inside the firmware/ folder.
     defaults:
       run:
         working-directory: firmware
     steps:
+      # "uses" runs a ready-made step. This one downloads our repo.
       - uses: actions/checkout@v7
+      # Install Python, because PlatformIO is a Python program.
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      # "run" runs a normal terminal command. This installs PlatformIO,
+      # with the version pinned so it can't change by surprise.
       - run: pip install platformio==6.2.0
+      # Run the unit tests on this computer. No board needed.
       - name: Unit tests
         run: pio test -e native
+      # Check that the real firmware compiles. It can't be flashed from here.
       - name: Build for the ESP32
         run: pio run -e esp32s3
 
+  # Job 2: the Raspberry Pi code.
   ros2:
     runs-on: ubuntu-latest
+    # Run inside a container (a ready-made Linux setup) that already has
+    # ROS 2 Lyrical installed.
     container: ros:lyrical
     defaults:
       run:
+        # The "source" command below needs bash.
         shell: bash
         working-directory: ros2_ws
     steps:
       - uses: actions/checkout@v7
+      # "source" loads ROS 2 into the terminal. Each step starts a new terminal,
+      # so each step has to do it again. "&&" means go on only if that worked.
       - name: Build
         run: source /opt/ros/lyrical/setup.bash && colcon build
+      # "|" lets us write several commands, one per line.
+      # install/setup.bash loads the package we just built.
+      # colcon test runs the tests, and test-result prints the results and
+      # fails this step if any test failed.
       - name: Unit tests
         run: |
           source /opt/ros/lyrical/setup.bash
