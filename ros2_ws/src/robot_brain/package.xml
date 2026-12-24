@@ -1,15 +1,25 @@
 <?xml version="1.0"?>
+<!-- The package's ID card. ROS 2 reads it to learn the name and what it needs. -->
+
+<!-- format="3" is the version of the package.xml rules that this file follows. -->
 <package format="3">
+  <!-- Must match the name in setup.py. -->
   <name>robot_brain</name>
+  <!-- 0.0.0 because nothing works yet. -->
   <version>0.0.0</version>
   <description>High-level control for the robot: mission, state machine, odometry, logging.</description>
+  <!-- ROS 2 requires an email. This is a GitHub no-reply one, since the repo is public. -->
   <maintainer email="amerkhan-dev@users.noreply.github.com">Amer Khan</maintainer>
+  <!-- A license says how others may use the code. Not chosen yet. -->
   <license>TODO: pick a license</license>
 
+  <!-- Needed to run: rclpy is the ROS 2 library for Python. -->
   <exec_depend>rclpy</exec_depend>
+  <!-- Needed only for tests: pytest runs the files in test/. -->
   <test_depend>python3-pytest</test_depend>
 
   <export>
+    <!-- Tells colcon, the ROS 2 build tool, that this is a Python package. -->
     <build_type>ament_python</build_type>
   </export>
 </package>
